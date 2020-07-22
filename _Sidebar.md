@@ -6,3 +6,4 @@ Table of Contents
   * [Commits are Immutable](./Commits-are-Immutable)
 * References
   * [.gitconfig](/.gitconfig)
+  * [Further Reading](./Further-Reading)
