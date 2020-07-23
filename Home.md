@@ -13,7 +13,7 @@ many features without fear of losing your changes:
 I will be using several
 [aliases](https://git-scm.com/book/en/v2/Git-Basics-Git-Aliases) for this
 presentation. Please see [.gitconfig](./.gitconfig) for a list of aliases that
-might be references.
+might be referenced.
 
 # Demos
 
