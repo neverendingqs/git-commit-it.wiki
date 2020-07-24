@@ -21,3 +21,7 @@ Branches can act like bookmarks for commits you would like to track.
   * Run `git tree` and observe that `michelle` branch now points to the the same commit as the file from where you copy its hash
 
 Note: a branch points to the latest commit of that branch. It only points to one commit, but it's useful for these demos to think of a commit being on a branch if a branch points to it or a "child" commit.
+
+# Summary
+
+Branches are pointers to a commit in your repository.

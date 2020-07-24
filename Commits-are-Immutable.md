@@ -2,7 +2,7 @@ Commits are immutable. Even when they no longer appear in your commit graph, the
 
 # Important Notes
 
-* Git eventually cleans up objects that are no longer references (e.g. is not on a branch)
+* Git eventually cleans up objects that are no longer referenced
   * This is based on time and on the number of "loose objects" currently in your repository
   * **This includes any commits not on a branch**
   * The command to trigger this cleanup is [`git gc`](https://git-scm.com/docs/git-gc)
@@ -14,19 +14,22 @@ These demos are meant to run in the order listed below. [YMMV](https://www.urban
 
 ## Demo 1: `git commit --amend`
 
-Note: I will be using the alias [`git amend`](./Aliases), which maps to `commit --amend --no-edit`. `--no-edit` means I do not want to edit the commit message.
-
 This command is most commonly used to adjust the latest commit on your branch. For example, you may want to run this if you forgot to include a file in your latest commit.
 
 Officially (from [the docs](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt---amend)), this
 
-> Replace the tip of the current branch by creating a new commit.
+> Replace[s] the tip of the current branch by creating a new commit.
+
+Note: I will be using the following aliases:
+
+* `git amend`: "amends" the latest commit on the branch instead of adding a new commit
+* `git tree`: a replacement for SourceTree or gitk for getting a visual view of your branches
 
 You can see this in action by doing the following:
 
 * Make some changes to a file, and then run `git commit -am "<your message>"` to commit it
 * Run `git tree`, and copy the commit hash
-* Make some changes to the same file or a different file, and then run `git add .` and `git amend` to "amend" the commit you just made.
+* Make some changes to the same file or a different file, and then run `git add .` followed by `git amend` to "amend" the commit you just made.
 * Run `git tree` again, and notice that the commit hash has changed, even though the message is the same
 * Run `git checkout <hash>` (Git will log some useful information here)
 * Run `git tree` again, and notice that you are pointing to the "pre-amended" commit
@@ -54,3 +57,7 @@ After the previous demo, you should have two commits with the same message, and 
 * Notice that `main` is once again pointing to `<amended hash>`
 
 Note: `git reset --hard` can cause data loss **if** you have changes staged or in your working directory. If you're not sure, it's usually safer to run `git reset` or `git reset --soft`. To find out more, I recommend reading [7.7 Git Tools - Reset Demystified](https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified).
+
+# Summary
+
+Commits are immutable and persist for some time even if they have no references.
