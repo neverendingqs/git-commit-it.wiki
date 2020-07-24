@@ -1,1 +1,41 @@
-ipsum
+Commits are immutable. Even when they no longer appear in your commit graph, they can still exist.
+
+# Important Notes
+
+* Git eventually cleans up objects that are no longer references (e.g. is not on a branch)
+  * This is based on time and on the number of "loose objects" currently in your repository
+  * This includes any commits not on a branch
+  * The command to trigger this cleanup is [`git gc`](https://git-scm.com/docs/git-gc)
+* Commits that have not been pushed to a remote location (e.g. GitHub) only exist in your local repository
+
+# Demos
+
+These demos are meant to run in the order listed below. [YMMV](https://www.urbandictionary.com/define.php?term=ymmv) if you run them in a different order.
+
+## Demo 1: `git commit --amend`
+
+Note: I will be using the alias [`git amend`](./Aliases), which maps to `commit --amend --no-edit`. `--no-edit` means I do not want to edit the commit message.
+
+This command is most commonly used to adjust the latest commit on your branch. For example, you may want to run this if you forgot to include a file in your latest commit.
+
+Officially (from [the docs](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt---amend)), this
+
+> Replace the tip of the current branch by creating a new commit.
+
+You can see this in action by doing the following:
+
+* Make some changes to a file, and then run `git commit -am "<your message>"` to commit it
+* Run `git tree`, and copy the commit hash
+* Make some changes to the same file or a different file, and then run `git add .` and `git amend` to "amend" the commit you just made.
+* Run `git tree` again, and notice that the commit hash has changed, even though the message is the same
+* Run `git checkout <hash>`
+* Run `git tree` again, and notice that you are pointing to the "pre-amended" commit
+
+At this point, you have several options (non-exclusive):
+* Run `git checkout main` and `git reset <hash> --hard` to reset `main` to undo the `git amend` command you ran
+* Run `git branch <branch>` or `git checkout -b <branch>` to create a new branch with this pre-amended commit, and possibly `git merge` or `git rebase` to get the changes you want back into `main`
+
+The next demo will explore the `git reset` option.
+
+## Demo 2: `git reset`
+

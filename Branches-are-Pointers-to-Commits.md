@@ -1,4 +1,6 @@
-Branches can act like bookmarks for commits you would like to track. To demonstrate this:
+Branches can act like bookmarks for commits you would like to track.
+
+# Demo
 
 * Create a new branch named `michelle` that points to `origin/master`:
   * `git branch michelle origin/main`
@@ -17,5 +19,3 @@ Branches can act like bookmarks for commits you would like to track. To demonstr
 * For each `.git/refs/remotes/origin/*` file
   * Replace ``.git/refs/heads/michelle``'s hash with its hash
   * Run `git tree` and observe that `michelle` branch now points to the the same commit as the file from where you copy its hash
-
-Note: instead of commits, `HEAD` and `origin/HEAD` contains references to other references. In our case, they will point to `main` and `origin/main` respectively. This is important in gaining a deeper understanding of what `git reset` does.
