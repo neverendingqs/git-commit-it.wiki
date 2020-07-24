@@ -1,7 +1,7 @@
 Branches can act like bookmarks for commits you would like to track. To demonstrate this:
 
 * Create a new branch named `michelle` that points to `origin/master`:
-  * `git branch -m michelle origin/main`
+  * `git branch michelle origin/main`
 * Open up the following files:
   * `.git/refs/heads/michelle`
   * `.git/refs/remotes/origin/main`
