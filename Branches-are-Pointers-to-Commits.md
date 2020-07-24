@@ -20,6 +20,8 @@ Branches can act like bookmarks for commits you would like to track.
   * Replace ``.git/refs/heads/michelle``'s hash with its hash
   * Run `git tree` and observe that `michelle` branch now points to the the same commit as the file from where you copy its hash
 
+Note: although we changed where the branch pointed to, Git didn't make the corresponding changes to our working directory. This demos are  **not** safe ways to change a branch.
+
 Note: a branch points to the latest commit of that branch. It only points to one commit, but it's useful for these demos to think of a commit being on a branch if a branch points to it or a "child" commit.
 
 # Summary
