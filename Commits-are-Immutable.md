@@ -58,6 +58,29 @@ After the previous demo, you should have two commits with the same message, and 
 
 Note: `git reset --hard` can cause data loss **if** you have changes staged or in your working directory. If you're not sure, it's usually safer to run `git reset` or `git reset --soft`. To find out more, I recommend reading [7.7 Git Tools - Reset Demystified](https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified).
 
+To clean up for the next demo, run `git reset --hard origin/master`.
+
+## Demo 3: `git rebase`
+
+> git-rebase - Reapply commits on top of another base tip
+
+`git rebase` is a tool known for changing the "base" of your commits. Because it reapplies commits, the original commits are still available after a rebase if you need them.
+
+* Run `git checkout zero-wing`
+* Make some changes, and run `git commit -am "your message"`
+* Run `git tree`, and note the commit hash of the latest commit of the `zero-wing` branch
+* Run `git rebase main`
+* Run `git tree`
+* Notice that `zero-wing`'s parent commit has changed, and that its parent is now `main`'s latest commit
+* Run `git checkout <hash>`
+* Notice that you are pointing to the same commit the `zero-wing` branch was pointing to before you ran `git rebase`
+
+To clean up for the next demo, run `git checkout zero-wing` followed by `git reset --hard origin/zero-wing`.
+
+## Demo 4: `git reflog`
+
+What happens if you lost the commit hash value?
+
 # Summary
 
 Commits are immutable and persist for some time even if they have no references.
