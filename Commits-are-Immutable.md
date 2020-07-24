@@ -4,7 +4,7 @@ Commits are immutable. Even when they no longer appear in your commit graph, the
 
 * Git eventually cleans up objects that are no longer references (e.g. is not on a branch)
   * This is based on time and on the number of "loose objects" currently in your repository
-  * This includes any commits not on a branch
+  * **This includes any commits not on a branch**
   * The command to trigger this cleanup is [`git gc`](https://git-scm.com/docs/git-gc)
 * Commits that have not been pushed to a remote location (e.g. GitHub) only exist in your local repository
 
@@ -28,7 +28,7 @@ You can see this in action by doing the following:
 * Run `git tree`, and copy the commit hash
 * Make some changes to the same file or a different file, and then run `git add .` and `git amend` to "amend" the commit you just made.
 * Run `git tree` again, and notice that the commit hash has changed, even though the message is the same
-* Run `git checkout <hash>`
+* Run `git checkout <hash>` (Git will log some useful information here)
 * Run `git tree` again, and notice that you are pointing to the "pre-amended" commit
 
 At this point, you have several options (non-exclusive):
@@ -39,3 +39,18 @@ The next demo will explore the `git reset` option.
 
 ## Demo 2: `git reset`
 
+`git reset` is often used to unstage changes and/or "delete" commits. However, when used to "delete" commits, it only changes where your branch(es) point. The following will demonstrate this.
+
+After the previous demo, you should have two commits with the same message, and the `main` branch should point to one of them. Make a note of the hashes for both commits. For this demo, `<original hash>` will refer to the hash of the commit before it was "amended", and `<amended hash>` (which `main` currently points to) will refer to the hash of the commit after it was "amended".
+
+* Run `git checkout main` to switch back to the `main` branch (Git will log a warning as it runs this command)
+* Run `git tree`
+* Notice that `<original hash>` does not show up
+* Run `git reset --hard <amended hash>`
+* Run `git tree`
+* Notice that `main` is now pointing to `<original hash>`
+* Run `git reset --hard <original hash>`
+* Run `git tree`
+* Notice that `main` is once again pointing to `<amended hash>`
+
+Note: `git reset --hard` can cause data loss **if** you have changes staged or in your working directory. If you're not sure, it's usually safer to run `git reset` or `git reset --soft`. To find out more, I recommend reading [7.7 Git Tools - Reset Demystified](https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified).
