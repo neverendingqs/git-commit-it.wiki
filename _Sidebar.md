@@ -6,5 +6,4 @@
   * [Commits are Immutable](./Commits-are-Immutable)
 * References
   * [.gitconfig](./.gitconfig)
-  * [Aliases](./Aliases)
   * [Further Reading](./Further-Reading)
