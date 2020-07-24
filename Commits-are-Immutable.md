@@ -58,7 +58,7 @@ After the previous demo, you should have two commits with the same message, and 
 
 Note: `git reset --hard` can cause data loss **if** you have changes staged or in your working directory. If you're not sure, it's usually safer to run `git reset` or `git reset --soft`. To find out more, I recommend reading [7.7 Git Tools - Reset Demystified](https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified).
 
-To clean up for the next demo, run `git reset --hard origin/master`.
+To clean up for the next demo, run `git checkout main` followed by `git reset --hard origin/main`.
 
 ## Demo 3: `git rebase`
 
@@ -100,7 +100,16 @@ To clean up after this demo, run `git checkout zero-wing` followed by `git reset
 
 If you simply do not have a commit, but have staged your changes at some point, you can try to recover them with `git fsck --lost-and-found`.
 
-*
+* Make some changes, and run `git add .` to stage them
+  * Suggestion: use a unique string you haven't used before for these demos to easily identify your change later on
+* Run `git reset --hard main`
+* Notice that your changes are gone
+* Run `git fsck --lost-found`
+* Navigate to `.git/lost-found/other/`
+* One of those files should contain the changes you staged
+  * `grep` might be a useful tool here
+
+Given the amount of files that could be in `lost-found`, it is best to avoid these scenarios by committing often
 
 # Summary
 
