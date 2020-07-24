@@ -79,8 +79,29 @@ To clean up for the next demo, run `git checkout zero-wing` followed by `git res
 
 ## Demo 4: `git reflog`
 
-What happens if you lost the commit hash value?
+Imagine you can use Git to version your Git repository state before you run any command. This is what Git's reference logs (almost) do:
+
+> Reference logs, or "reflogs", record when the tips of branches and other references were updated in the local repository.
+
+Note: this does **not** track uncommitted objects.
+
+* Make some changes, and run `git commit -am "your message"`
+* Run `git rebase main` to rebase the branch onto `main`
+* Run `git reflog`
+* Notice that the reference logs track all the stages of the rebase
+* Look for the commit hash beside `HEAD@{4}`
+  * You can run `git branch old-zero-wing <hash>` to create a new branch that points to the commit before `zero-wing` was rebased
+* Run `git reset --hard HEAD@{4}`
+* Notice that `zero-wing` is now at the same place as it was before the rebase
+
+To clean up after this demo, run `git checkout zero-wing` followed by `git reset --hard origin/zero-wing`.
+
+## Demo 5 (Bonus): `git fsck`
+
+If you simply do not have a commit, but have staged your changes at some point, you can try to recover them with `git fsck --lost-and-found`.
+
+*
 
 # Summary
 
-Commits are immutable and persist for some time even if they have no references.
+Commits are immutable and can be recovered even if its not tracked by any branch.
