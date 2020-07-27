@@ -20,7 +20,7 @@ Officially (from [the docs](https://git-scm.com/docs/git-commit#Documentation/gi
 
 > Replace[s] the tip of the current branch by creating a new commit.
 
-Note: I will be using the following aliases:
+Note: I will be using the following [aliases](./.gitconfig):
 
 * `git amend`: "amends" the latest commit on the branch instead of adding a new commit
 * `git tree`: a replacement for SourceTree or gitk for getting a visual view of your branches

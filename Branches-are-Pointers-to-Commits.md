@@ -2,6 +2,10 @@ Branches can act like bookmarks for commits you would like to track.
 
 # Demo
 
+Note: I will be using the following [aliases](./.gitconfig):
+
+* `git tree`: a replacement for SourceTree or gitk for getting a visual view of your branches
+
 * Create a new branch named `michelle` that points to `origin/master`:
   * `git branch michelle origin/main`
 * Open up the following files:
@@ -20,7 +24,7 @@ Branches can act like bookmarks for commits you would like to track.
   * Replace ``.git/refs/heads/michelle``'s hash with its hash
   * Run `git tree` and observe that `michelle` branch now points to the the same commit as the file from where you copy its hash
 
-Note: although we changed where the branch pointed to, Git didn't make the corresponding changes to our working directory. This demos are  **not** safe ways to change a branch.
+Note: although we changed where the branch pointed to, Git didn't make the corresponding changes to our working directory. Use `git checkout` or `git switch` to change branches.
 
 Note: a branch points to the latest commit of that branch. It only points to one commit, but it's useful for these demos to think of a commit being on a branch if a branch points to it or a "child" commit.
 
