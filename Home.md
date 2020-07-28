@@ -4,7 +4,7 @@ This wiki contains the commands and other details used for `If You Liked It Then
 
 Demonstrate that it is very hard to lose your code changes once you create a commit with them. By following these two steps, you can experiment with Git's many features without fear of losing your changes:
 
-* Optional: create a branch (`git branch`)
+* Optional, but recommended: create a branch (`git branch`)
 * Commit the changes (`git commit`)
 
 I will be using several [aliases](./Aliases) for this presentation. Please see [.gitconfig](./.gitconfig) for a list of aliases that might be referenced.
