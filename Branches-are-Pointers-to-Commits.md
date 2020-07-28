@@ -1,10 +1,11 @@
 Branches can act like bookmarks for commits you would like to track.
 
+Notes:
+* I will be using [aliases](./.gitconfig):
+  * `git tree`: a replacement for SourceTree or gitk for getting a visual view of your branches
+* Depending on the state of your repository, instead of opening files in `.git/refs/remotes/origin/<name>` for the demo, you may need to run `git log origin/<name>` to get the commit hash
+
 # Demo
-
-Note: I will be using the following [aliases](./.gitconfig):
-
-* `git tree`: a replacement for SourceTree or gitk for getting a visual view of your branches
 
 * Create a new branch named `michelle` that points to `origin/master`:
   * `git branch michelle origin/main`
