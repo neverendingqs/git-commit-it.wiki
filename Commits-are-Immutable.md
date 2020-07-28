@@ -12,6 +12,11 @@ Commits are immutable. Even when they no longer appear in your commit graph, the
 
 These demos are meant to run in the order listed below. [YMMV](https://www.urbandictionary.com/define.php?term=ymmv) if you run them in a different order.
 
+Note: I will be using the following [aliases](./.gitconfig):
+
+* `git amend`: "amends" the latest commit on the branch instead of adding a new commit
+* `git tree`: a replacement for SourceTree or gitk for getting a visual view of your branches
+
 ## Demo 1: `git commit --amend`
 
 This command is most commonly used to adjust the latest commit on your branch. For example, you may want to run this if you forgot to include a file in your latest commit.
@@ -19,11 +24,6 @@ This command is most commonly used to adjust the latest commit on your branch. F
 Officially (from [the docs](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt---amend)), this
 
 > Replace[s] the tip of the current branch by creating a new commit.
-
-Note: I will be using the following [aliases](./.gitconfig):
-
-* `git amend`: "amends" the latest commit on the branch instead of adding a new commit
-* `git tree`: a replacement for SourceTree or gitk for getting a visual view of your branches
 
 You can see this in action by doing the following:
 
@@ -36,13 +36,14 @@ You can see this in action by doing the following:
 
 At this point, you have several options (non-exclusive):
 * Run `git checkout main` and `git reset <hash> --hard` to reset `main` to undo the `git amend` command you ran
-* Run `git branch <branch>` or `git checkout -b <branch>` to create a new branch with this pre-amended commit, and possibly `git merge` or `git rebase` to get the changes you want back into `main`
+* Run `git branch <branch>` or `git checkout -b <branch>` to create a new branch with this pre-amended commit
+* Run `git merge` or `git rebase` to get the changes you want back into `main`
 
 The next demo will explore the `git reset` option.
 
 ## Demo 2: `git reset`
 
-`git reset` is often used to unstage changes and/or "delete" commits. However, when used to "delete" commits, it only changes where your branch(es) point. The following will demonstrate this.
+`git reset` is often used to unstage changes and/or "delete" commits. However, when used to "delete" commits, it only changes where your branch points to. The following will demonstrate this.
 
 After the previous demo, you should have two commits with the same message, and the `main` branch should point to one of them. Make a note of the hashes for both commits. For this demo, `<original hash>` will refer to the hash of the commit before it was "amended", and `<amended hash>` (which `main` currently points to) will refer to the hash of the commit after it was "amended".
 
